@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>5-2 학기말 평가 채점기</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d2030);--ink:light-dark(#2f2b45,#f4f1ff);--soft:light-dark(#69647f,#bdb8d2);--card:light-dark(#fff,#282c40);--line:light-dark(#d5d3e2,#4a4f6b);--main:light-dark(#1f78ba,#7cc6f7);--field:light-dark(#8fd0f7,#23547a);--on:light-dark(#fff,#16192a);--red:light-dark(#df2f3d,#ff7a84);--yel:light-dark(#ffe27a,#6b5714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.kor{--main:light-dark(#c93a63,#ff9db7);--field:light-dark(#ffb3c6,#7d3149)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Jua,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:400}h2{font-size:26px;font-weight:400}h3{font-size:20px;font-weight:400}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+[hidden]{display:none!important}.wrap{max-width:1120px;margin:auto;padding:0 18px}.soft{color:var(--soft)}
+.btn{min-height:50px;padding:8px 24px;border-radius:25px;border:2px solid var(--main);background:var(--main);color:var(--on);font-size:20px}.btn.line{background:transparent;color:var(--main)}
+input,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--field);padding:30px 0 52px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 18px 18px,var(--bg) 17px,transparent 18px) 0 0/36px 18px repeat-x}
+.top .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}.top svg{width:100%;max-height:300px}
+.top p{font-size:20px;margin-top:12px}
+.start{display:grid;gap:22px;padding-top:26px;padding-bottom:40px;max-width:820px}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.subs button{min-height:92px;border-radius:22px;border:3px solid var(--main);background:transparent;color:var(--main);font-size:30px}.subs button small{display:block;font-size:16px}
+.subs [aria-pressed=true]{background:var(--main);color:var(--on)}
+.who{display:grid;grid-template-columns:120px 1fr;gap:14px}.who label{display:grid;gap:4px}
+.msg{color:var(--red);min-height:27px}
+@media(max-width:640px){.top .wrap{grid-template-columns:1fr}.top svg{max-height:170px}.top{padding-top:22px}}
+</style>
+<main id="home">
+ <div class="top"><div class="wrap"><div><h1>학기말 평가 채점기</h1><p>시험지를 풀고 답을 넣으면<br>바로 채점해 줘요.</p></div>
+ <svg viewBox="0 0 420 270" aria-hidden="true" stroke="#3d3850" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-5 200 140)"><rect x="90" y="20" width="200" height="230" rx="12" fill="#fff"/><g fill="none" stroke="#c9c6da" stroke-width="7"><path d="M160 66h96M160 116h80M160 166h96M160 216h66"/></g><g fill="#3d3850" stroke="none" font-family="Jua" font-size="28"><text x="116" y="76">1</text><text x="116" y="126">2</text><text x="116" y="176">3</text><text x="116" y="226">4</text></g><g fill="none" stroke="#e5303f" stroke-width="6"><path d="M147 48c-28-18-58 4-50 28s50 20 55-6-15-28-30-24"/><path d="M146 98c-28-16-56 4-48 27s48 20 54-5-16-27-30-23"/><path d="M144 148L98 192"/><path d="M146 198c-28-16-56 4-48 27s48 20 54-5-16-27-30-23"/></g></g><g transform="translate(335 165) rotate(28)"><rect x="-17" y="-92" width="34" height="20" rx="7" fill="#ff9db0"/><rect x="-17" y="-72" width="34" height="104" fill="#e5303f"/><path d="M-17 32L0 70 17 32Z" fill="#ffe9cc"/><path d="M-6 57L0 70 6 57Z" fill="#e5303f"/><circle cx="-6" cy="-30" r="2.5" fill="#3d3850"/><circle cx="7" cy="-30" r="2.5" fill="#3d3850"/><path d="M-4-20q5 6 9 0" fill="none" stroke-width="3"/></g><path d="M48 70l8 18 20 2-15 13 5 20-18-11-17 11 4-20-15-13 20-2z" fill="#ffd84d"/></svg></div></div>
+ <form class="wrap start" id="sform">
+  <div class="subs" role="group" aria-label="과목"><button type="button" data-s="k" class="kor" aria-pressed="false">국어<small>학기말 평가 1회, 20문항</small></button><button type="button" data-s="m" aria-pressed="false">수학<small>총괄 평가 1회, 20문항</small></button></div>
+  <div class="who"><label>번호<input id="num" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>이름<input id="name" maxlength="12" autocomplete="off"></label></div>
+  <div><button class="btn">답안지 열기</button><p class="msg" id="smsg" role="status"></p></div>
+  <p class="soft"><a href="#teacher" style="color:inherit">선생님 화면</a></p>
+ </form>
+</main>
+
+<style>
+.bar{background:var(--field);padding:16px 0 30px;position:relative}.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:radial-gradient(circle at 14px 14px,var(--bg) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+#score{display:grid;grid-template-columns:auto 1fr;gap:10px 30px;align-items:center;padding:22px 18px}
+.big{font-size:88px;line-height:1;color:var(--red);padding:22px 30px;position:relative;white-space:nowrap}.big small{font-size:30px}
+.big::before{content:"";position:absolute;inset:2px 0;border:6px solid var(--red);border-radius:52% 48% 46% 54%/56% 50% 50% 44%;transform:rotate(-5deg);pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.code{grid-column:1/-1;background:var(--yel);border-radius:18px;padding:14px 16px;display:grid;gap:8px}.code textarea{min-height:64px;height:64px;font-size:14px;font-family:monospace;resize:vertical}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:20px;padding-bottom:130px}
+.q{border:2px solid var(--line);border-radius:20px;background:var(--card);padding:14px 16px 16px;display:grid;grid-template-columns:54px 1fr;gap:10px 12px;align-content:start}
+.no{font-size:30px;line-height:48px;text-align:center;position:relative;height:48px}
+.ok .no::after{content:"";position:absolute;inset:-5px -2px;border:5px solid var(--red);border-radius:54% 46% 48% 52%/50% 56% 44% 50%;transform:rotate(-8deg)}
+.no2 .no::after{content:"";position:absolute;left:50%;top:-8px;height:64px;border-left:6px solid var(--red);border-radius:4px;transform:rotate(38deg)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{min-width:50px;min-height:50px;padding:4px 14px;border-radius:25px;border:2px solid var(--line);background:var(--bg);font-size:20px}
+.opts button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+.q button:disabled,.q input:disabled,.q textarea:disabled{opacity:1;cursor:default}
+.tip{font-size:16px;color:var(--soft);margin-bottom:8px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 14px}.fl label{display:flex;align-items:center;gap:8px}.fl input{width:130px}.fl.wide input{width:190px}
+.mix{display:flex;align-items:center;gap:8px}.mix input{width:84px;text-align:center}.mix .v{display:grid;gap:5px}.mix .v i{border-top:3px solid var(--ink)}
+.fr{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap}.fr b{font-weight:400;display:inline-grid;text-align:center;line-height:1.1;font-size:.85em}.fr b u{text-decoration:none;border-bottom:2px solid;padding:0 3px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.grids{display:flex;flex-wrap:wrap;gap:14px}.grids svg{width:190px;height:190px;touch-action:manipulation}.pt{cursor:pointer}
+.why{grid-column:1/-1;background:var(--yel);border-radius:14px;padding:10px 14px}.why p+p{margin-top:2px;font-size:17px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:10px 0;z-index:5}.foot .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.pg{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:4px}.pg i{display:block;height:100%;background:var(--main);width:0}
+.foot .btn{flex:none}.foot .wrap>div{flex:1;max-width:560px}
+@media(max-width:860px){#cards{grid-template-columns:1fr}}@media(max-width:560px){#score{grid-template-columns:1fr}.big{justify-self:start}.opts{gap:6px}.opts button{min-width:46px;min-height:46px;padding:4px 10px}.big{font-size:68px}.q{grid-template-columns:44px 1fr;padding:12px}}
+</style>
+<main id="quiz" hidden>
+ <div class="bar"><div class="wrap"><h2 id="qt"></h2><span id="qn"></span></div></div>
+ <section class="wrap" id="score" hidden aria-live="polite"></section>
+ <div class="wrap" id="cards"></div>
+ <div class="foot" id="foot"><div class="wrap"><div><span id="cnt" role="status"></span><div class="pg"><i id="pg"></i></div></div><button class="btn" id="go">채점하기</button></div></div>
+</main>
+
+<style>
+#teacher .wrap{padding-top:22px;padding-bottom:50px;display:grid;gap:22px}#teacher .bar .wrap{display:flex;padding:0 18px}
+#paste{min-height:110px;font-size:15px}.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-weight:400;color:var(--soft);text-align:left}th,td{padding:9px 10px;border-bottom:2px solid var(--line);vertical-align:top}td.n{font-size:22px;white-space:nowrap}
+.rate{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 28px}.rate div{display:grid;grid-template-columns:52px 1fr 88px;gap:10px;align-items:center}.rate span:nth-child(2){height:18px;background:var(--line);border-radius:9px;overflow:hidden}.rate i{display:block;height:100%;background:var(--main)}.rate .low i{background:var(--red)}
+.wr{display:grid;gap:10px}.wr>div{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:10px;overflow-wrap:anywhere}
+@media(max-width:640px){.rate{grid-template-columns:1fr}.wr>div{grid-template-columns:1fr}}
+</style>
+<main id="teacher" hidden>
+ <div class="bar"><div class="wrap"><h2>선생님 화면</h2><a href="#" style="color:inherit">학생 화면으로</a></div></div>
+ <div class="wrap">
+  <div><h3>학생들이 보낸 결과 코드를 한꺼번에 붙여 넣으세요</h3><p class="soft" style="margin-bottom:8px">앞뒤에 다른 글이 섞여 있어도 코드만 찾아 읽어요. 불러온 결과는 이 브라우저에만 저장돼요.</p>
+  <textarea id="paste" aria-label="결과 코드"></textarea><div class="acts"><button class="btn" id="load">불러오기</button><button class="btn line" id="tsv">엑셀용으로 복사</button><button class="btn line" id="clear">모두 지우기</button></div><p class="msg" id="tmsg" role="status"></p></div>
+  <div id="tout"></div>
+ </div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=['①','②','③','④','⑤'],H=['㉠','㉡','㉢','㉣','㉤'],P=['(1)','(2)','(3)'];
+const fr=(w,n,d)=>`<span class="fr">${w||''}<b><u>${n}</u><span>${d}</span></b></span>`;
+const one=(a,why,o=C)=>({t:'one',o,a,why}),many=(a,why,o,tip,max)=>({t:'many',o,a,why,tip,max}),num=(f,why,tip)=>({t:'num',f,why,tip}),txt=(f,why,tip)=>({t:'txt',f,why,tip}),wr=(ex,why,tip)=>({t:'wr',ex,why,tip});
+const T={k:{n:'국어',q:[
+ {...txt([['색깔'],['빛깔']],'1연과 2연의 첫 행을 다시 읽어 보세요.','답 두 가지를 써요'),any:1},
+ one(0,'조심조심 색칠하듯이 말도 조심하자는 뜻이에요.'),
+ many([1,2],'시의 주제나 분위기, 나의 비슷한 경험을 떠올리면 인상적인 부분을 찾을 수 있어요.',P,'○표 할 것을 모두 골라요'),
+ wr('나는 멋있다.','나의 성질이나 상태를 알려 주는 말로 끝나야 해요.','문장을 써요'),
+ one(1,'무엇을 잃어버렸는지는 대화에 나오지 않아요.',P),
+ txt([['목적어']],"'무엇을'에 해당하는 문장 성분이에요."),
+ one(2,"'어디에'에 해당하는 말이 필요해요."),
+ txt([['국립국어원']],'글의 첫 문장에 나와요.'),
+ one(4,'요즘 문화를 보여 주는지는 표준어를 정하는 기준이 아니에요.'),
+ one(0,'방언이 표준어보다 널리 쓰이면 표준어로 인정되기도 해요.',['승효','지윤','미나']),
+ wr('허위 정보로 피해를 입는 사람들이 생길 것이다.','누가 어떤 피해나 혼란을 겪을지 썼으면 좋아요.','문제점을 한 가지 써요'),
+ one(4,'의심되는 정보는 다른 사람에게 함부로 전하지 않아야 해요.'),
+ txt([['언어폭력']],'사회자의 첫 번째 말을 다시 보세요.'),
+ many([1,2,3],'효과가 있는지, 실천할 수 있는지, 여러 사람에게 도움이 되는지 살펴봐요.',H,'모두 골라요'),
+ txt([['현미경']],'작은 생물을 확대해서 볼 수 있게 해 준 도구예요.'),
+ one(1,'학회 사람들이 믿지 않았던 미생물을 직접 확인한 거예요.'),
+ one(1,'글에 나온 내용을 단서로 삼아 추론했어요.',P),
+ one(1,'전쟁을 피해 가는 사람들을 나타내는 말이에요.',['겨울','피난민','옷 보따리','병원 버스']),
+ one(0,'마지막 문장에서 엄마와 헤어졌다고 했어요.'),
+ one(4,'버스를 세우면 안에 있는 환자들이 위험해질 수 있었어요.')]},
+m:{n:'수학',q:[
+ many([1,6,8,9],'53은 들어가지 않고 60은 들어가요.',['53','57','61','70','65','51','60','49','55','59'],'○표 할 수를 모두 골라요'),
+ num([['올림',3600],['버림',3500],['반올림',3500]],'십의 자리 숫자가 4라서 반올림하면 버림과 같아요.'),
+ num([['',81000,'원']],'남는 350원은 천 원짜리로 바꿀 수 없으니 버림해요.'),
+ num([['',74999]],'65000부터 74999까지가 반올림하면 70000이 돼요.'),
+ {t:'match',l:[fr(2,1,6)+' × 4',fr(1,3,8)+' × 10'],o:[fr(8,2,3),fr(11,1,4),fr(13,3,4)],a:[0,2],why:`${fr('',13,6)} × 4 = ${fr(8,2,3)}, ${fr('',11,8)} × 10 = ${fr(13,3,4)}`,tip:'알맞은 계산 결과를 골라요'},
+ {t:'frac',a:[161,5],u:'km',s:fr(32,1,5)+' km',why:`${fr('',46,15)} × ${fr('',21,2)} = ${fr('',161,5)}`},
+ {t:'frac',a:[20,63],u:'',s:fr('',20,63),why:`어떤 수는 ${fr('',4,9)}예요. 여기에 ${fr('',5,7)}를 곱해요.`},
+ {t:'grid',why:'모양과 크기가 같으면 돌리거나 뒤집어도 합동이에요.',tip:'빈 모눈에서 꼭짓점 4개를 차례대로 눌러요'},
+ num([['',42,'cm']],'대응변의 길이가 같으니 (11 + 7 + 3) × 2로 구해요.'),
+ num([['',3,'개']],'180도 돌려도 똑같은 H, Z, S예요.'),
+ num([['',33.12]],'24 × 1.38을 계산해요.'),
+ num([['',.377,'m²']],'0.58 × 0.65를 계산해요.'),
+ one(1,'㉠ 3.96, ㉡ 1.5, ㉢ 5.94라서 ㉡이 가장 작아요.',H.slice(0,3)),
+ one(3,'마주 보는 면끼리 짝을 지으면 밑면은 3쌍이에요.'),
+ many([8,9],'전개도를 접으면 두 선분이 만나요.',[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'],'선분의 두 점을 골라요',2),
+ num([['',63,'cm²']],'마주 보는 면과 합동이라서 9 × 7로 구해요.'),
+ num([['',106,'cm']],'14 × 2 + 18 × 2 + 6 × 4에 매듭 18을 더해요.'),
+ num([['',72,'개']],'모두 더한 288을 4로 나눠요.'),
+ one(4,'파란색 공만 들어 있으니 반드시 파란색 공이 나와요.'),
+ {t:'wheel',why:'가능성이 반반이니 8칸 중 4칸을 칠해요.',tip:'빨간색으로 칠할 칸을 눌러요'}]}};
+T.k.q.forEach(q=>{if(q.t=='one'&&q.o==C)q.tip='번호를 골라요'});
+
+/* 채점 */
+const norm=s=>String(s||'').normalize('NFKC').replace(/[\s.,'"!?·]/g,''),val=s=>{const m=String(s||'').normalize('NFKC').replace(/[\s,]/g,'').match(/^\d*\.?\d+/);return m?+m[0]:NaN};
+const near=(a,b)=>Math.abs(a-b)<1e-9,d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2,SH=[[2,1],[1,3],[1,5],[5,5]];
+const same=(p,r)=>p.every((a,i)=>p.every((b,j)=>d2(a,b)==d2(r[i],r[j])));
+function filled(q,a){if(a==null)return false;switch(q.t){case'one':return true;case'many':case'wheel':return a.length>0;case'num':case'txt':return q.f.every((_,i)=>norm(a[i]));case'wr':return !!norm(a);case'match':return a[0]!=null&&a[1]!=null;case'frac':return !!(norm(a[0])||norm(a[1])&&norm(a[2]));case'grid':return a.length==4}}
+function mark(q,a){if(q.t=='wr')return null;if(!filled(q,a))return false;switch(q.t){
+ case'one':return a===q.a;case'many':return a.length==q.a.length&&q.a.every(x=>a.includes(x));
+ case'num':return q.f.every((f,i)=>near(val(a[i]),f[1]));
+ case'txt':if(q.any){const s=a.map(norm).sort(),r=q.f.map(f=>f[0]).sort();return s.join()==r.join()}return q.f.every((f,i)=>f.includes(norm(a[i])));
+ case'match':return q.a.every((x,i)=>a[i]===x);
+ case'frac':{if(!norm(a[1])!=!norm(a[2]))return false;const w=norm(a[0])?val(a[0]):0,n=norm(a[1])?val(a[1]):0,d=norm(a[2])?val(a[2]):1;return d>0&&near((w+n/d)*q.a[1],q.a[0])}
+ case'grid':for(let r=0;r<4;r++){const p=a.map((_,i)=>a[(i+r)%4]);if(same(p,SH)||same([...p].reverse(),SH))return true}return false;
+ case'wheel':return a.length==4}return false}
+const pts=(s,A)=>T[s].q.reduce((n,q,i)=>n+(mark(q,A[i])?5:0),0),full=s=>T[s].q.filter(q=>q.t!='wr').length*5;
+const ansText=q=>q.t=='one'?q.o[q.a]:q.t=='many'?q.a.map(i=>q.o[i]).join(', '):q.t=='num'?q.f.map(f=>(f[0]?f[0]+' ':'')+f[1].toLocaleString('ko-KR',{maximumFractionDigits:4})+(f[2]||'')).join(', '):q.t=='txt'?q.f.map(f=>f[0]).join(', '):q.t=='frac'?q.s:q.t=='match'?q.a.map((x,i)=>q.l[i]+' = '+q.o[x]).join('<br>'):q.t=='wr'?'예) '+q.ex:q.t=='grid'?'주어진 도형과 모양과 크기가 똑같은 사각형':'아무 칸이나 4칸';
+
+/* 학생 */
+let S=null,pick=null,warned=false;
+const store=()=>{try{sessionStorage.setItem('quiz52',JSON.stringify(S))}catch(e){}};
+const locked=i=>S.done||S.keep?.[i];
+function body(q,i){const a=S.A[i],L=locked(i)?'disabled':'',b=(k,t,on,x='')=>`<button type="button" data-k="${k}" aria-pressed="${on}" ${L} ${x}>${t}</button>`,tip=q.tip?`<p class="tip">${q.tip}</p>`:'';
+ if(q.t=='one')return`${tip}<div class="opts">${q.o.map((o,k)=>b(k,o,a===k)).join('')}</div>`;
+ if(q.t=='many')return`${tip}<div class="opts">${q.o.map((o,k)=>b(k,o,!!a?.includes(k))).join('')}</div>`;
+ if(q.t=='num')return`${tip}<div class="fl">${q.f.map((f,k)=>`<label>${f[0]}<input data-f="${k}" inputmode="decimal" autocomplete="off" aria-label="${i+1}번 ${f[0]}" value="${esc(a?.[k])}" ${L}>${f[2]||''}</label>`).join('')}</div>`;
+ if(q.t=='txt')return`${tip}<div class="fl wide">${q.f.map((f,k)=>`<input data-f="${k}" autocomplete="off" aria-label="${i+1}번 답 ${k+1}" value="${esc(a?.[k])}" ${L}>`).join('')}</div>`;
+ if(q.t=='wr')return`${tip}<textarea data-w maxlength="150" rows="2" aria-label="${i+1}번 답" ${L}>${esc(a)}</textarea>`;
+ if(q.t=='match')return tip+q.l.map((l,r)=>`<div class="row"><span>${l}</span><div class="opts">${q.o.map((o,k)=>b(r+'-'+k,o,a?.[r]===k)).join('')}</div></div>`).join('');
+ if(q.t=='frac'){const x=(k,n)=>`<input data-f="${k}" inputmode="decimal" autocomplete="off" aria-label="${i+1}번 ${n}" placeholder="${n}" value="${esc(a?.[k])}" ${L}>`;return`<p class="tip">대분수나 가분수로 써요. 가분수는 자연수 칸을 비워요.</p><div class="mix">${x(0,'자연수')}<div class="v">${x(1,'분자')}<i></i>${x(2,'분모')}</div>${q.u}</div>`}
+ if(q.t=='grid'){const g=[0,1,2,3,4,5,6],s=v=>10+v*30,ln=g.map(v=>`<path d="M${s(v)} 10V190M10 ${s(v)}H190" stroke="#5fb0dd" stroke-dasharray="4 3"/>`).join(''),poly=p=>`<${p.length>3?'polygon':'polyline'} points="${p.map(c=>s(c[0])+','+s(c[1])).join(' ')}" fill="${p.length>3?'#ffd84d88':'none'}" stroke="currentColor" stroke-width="3"/>`;const A=a||[];
+  return`${tip}<div class="grids"><svg viewBox="0 0 200 200" role="img" aria-label="주어진 도형">${ln}${poly(SH)}</svg><svg viewBox="0 0 200 200" aria-label="그리는 곳">${ln}${A.length?poly(A):''}${A.map((c,n)=>`<circle cx="${s(c[0])}" cy="${s(c[1])}" r="7" fill="#e5303f"/>`).join('')}${L?'':g.flatMap(y=>g.map(x=>`<circle class="pt" tabindex="0" role="button" aria-label="가로 ${x}, 세로 ${y}" data-k="${x},${y}" cx="${s(x)}" cy="${s(y)}" r="14" fill="transparent"/>`)).join('')}</svg></div>${L?'':'<div class="opts"><button type="button" data-k="clear">다시 그리기</button></div>'}`}
+ if(q.t=='wheel'){const A=a||[],p=k=>{const t=k*Math.PI/4-Math.PI/2;return(100+88*Math.cos(t)).toFixed(1)+' '+(100+88*Math.sin(t)).toFixed(1)};return`${tip}<div class="grids"><svg viewBox="0 0 200 200" stroke="currentColor" stroke-width="3">${C.concat(1,2,3).map((_,k)=>`<path data-k="${k}" ${L?'':'class="pt" tabindex="0" role="button"'} aria-label="${k+1}번째 칸" aria-pressed="${A.includes(k)}" d="M100 100L${p(k)}A88 88 0 0 1 ${p(k+1)}Z" fill="${A.includes(k)?'#e5303f':'#ffffff'}"/>`).join('')}<path d="M100 100V52m-9 14l9-16 9 16" fill="none" stroke="#2f2b45" stroke-width="5" pointer-events="none"/><circle cx="100" cy="100" r="7" fill="#2f2b45" pointer-events="none"/></svg></div>`}}
+function cardHTML(q,i){const m=S.done||S.keep?.[i]?mark(q,S.A[i]):undefined;
+ return`<article class="q ${m===true?'ok':m===false?'no2':''}" data-i="${i}"><div class="no" aria-label="${i+1}번${m===true?' 맞음':m===false?' 틀림':''}">${i+1}</div><div>${body(q,i)}${S.done&&m===null?'<p class="tip" style="margin:6px 0 0">이 문제는 선생님이 확인해 주셔요.</p>':''}</div>${S.show?`<div class="why"><p>정답: ${ansText(q)}</p><p>${q.why}</p></div>`:''}</article>`}
+function drawCard(i,k){const el=$(`.q[data-i="${i}"]`);el.outerHTML=cardHTML(T[S.s].q[i],i);if(k!=null)$(`.q[data-i="${i}"] [data-k="${k}"]`)?.focus({preventScroll:true})}
+function count(){const Q=T[S.s].q,n=Q.filter((q,i)=>filled(q,S.A[i])).length;$('#cnt').textContent=`${Q.length}문제 중 ${n}문제 답했어요`;$('#pg').style.width=n/Q.length*100+'%';warned=false;$('#go').textContent='채점하기'}
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+function scoreHTML(){const s=S.s,f=pts(s,S.first),n=pts(s,S.A),Q=T[s].q,bad=Q.map((q,i)=>mark(q,S.A[i])===false?i+1:0).filter(Boolean),w=20-full(s)/5;
+ const line=`${T[s].n} ${S.n}번 ${S.m} ${f}점 [[${enc({s,n:S.n,m:S.m,a:S.first,r:n,t:S.t})}]]`;
+ return`<div class="big">${n}<small>점</small></div><div><h2>${bad.length?`틀린 문제는 ${bad.join(', ')}번이에요`:'자동 채점 문제를 모두 맞혔어요!'}</h2><p class="soft">${S.t>1?`처음 점수 ${f}점, 지금 점수 ${n}점. `:''}${w?`${full(s)}점 만점이고, 글로 쓴 ${w}문제(${w*5}점)는 선생님이 채점해요.`:'100점 만점이에요.'}</p><div class="acts">${bad.length&&!S.show?'<button class="btn" data-act="retry">틀린 문제 다시 풀기</button>':''}${S.show?'':'<button class="btn line" data-act="show">정답과 풀이 보기</button>'}<button class="btn line" data-act="home">처음 화면으로</button></div></div><div class="code"><h3>결과 코드를 복사해서 선생님께 보내요</h3><textarea readonly id="code" aria-label="결과 코드">${esc(line)}</textarea><div><button class="btn" data-act="copy">결과 코드 복사</button> <span id="cmsg" role="status"></span></div></div>`}
+function draw(){$('#quiz').className=S.s=='k'?'kor':'';$('#qt').textContent=T[S.s].n+' 답안지';$('#qn').textContent=`${S.n}번 ${S.m}`;$('#score').hidden=!S.done;$('#score').innerHTML=S.done?scoreHTML():'';$('#cards').innerHTML=T[S.s].q.map(cardHTML).join('');$('#foot').hidden=S.done;count()}
+function route(){const t=location.hash=='#teacher';$('#teacher').hidden=!t;$('#home').hidden=t||!!S;$('#quiz').hidden=t||!S;if(t)drawT();else if(S)draw()}
+async function copy(text,el,out){try{await navigator.clipboard.writeText(text);out.textContent='복사했어요!'}catch(e){if(el){el.focus();el.select()}out.textContent='글자를 길게 눌러 직접 복사해 주세요.'}}
+
+$('.subs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;pick=b.dataset.s;document.querySelectorAll('.subs button').forEach(x=>x.setAttribute('aria-pressed',x==b))};
+$('#sform').onsubmit=e=>{e.preventDefault();const n=$('#num').value.trim(),m=$('#name').value.trim();if(!pick||!n||!m){$('#smsg').textContent=!pick?'과목을 골라 주세요.':!n?'번호를 써 주세요.':'이름을 써 주세요.';return}$('#smsg').textContent='';S={s:pick,n,m,A:Array(20).fill(null),t:0,done:false};store();route();scrollTo(0,0)};
+const tap=e=>{const el=e.target.closest('[data-k]'),c=e.target.closest('.q');if(!el||!c||!S)return;const i=+c.dataset.i,q=T[S.s].q[i],k=el.dataset.k;if(locked(i))return;let a=S.A[i];
+ if(q.t=='one')a=a===+k?null:+k;
+ else if(q.t=='many'||q.t=='wheel'){a=[...(a||[])];a.includes(+k)?a=a.filter(x=>x!=k):(q.max&&a.length>=q.max&&a.shift(),a.push(+k))}
+ else if(q.t=='match'){const[r,v]=k.split('-').map(Number);a=[...(a||[null,null])];a[r]=v}
+ else if(q.t=='grid'){if(k=='clear')a=null;else{const p=k.split(',').map(Number);a=[...(a||[])];const at=a.findIndex(c=>c+''==p+'');at>=0?a.splice(at,1):a.length<4&&a.push(p)}}
+ S.A[i]=a;store();drawCard(i,k);count()};
+$('#cards').onclick=tap;$('#cards').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('svg [data-k]')){e.preventDefault();tap(e)}};
+$('#cards').oninput=e=>{const c=e.target.closest('.q');if(!c)return;const i=+c.dataset.i;if('w'in e.target.dataset)S.A[i]=e.target.value;else{const a=[...(S.A[i]||[])];a[+e.target.dataset.f]=e.target.value;for(let k=0;k<a.length;k++)a[k]??='';S.A[i]=a}store();count()};
+$('#go').onclick=()=>{const miss=T[S.s].q.map((q,i)=>filled(q,S.A[i])?0:i+1).filter(Boolean);if(miss.length&&!warned){warned=true;$('#cnt').textContent=`아직 안 푼 문제: ${miss.join(', ')}번`;$('#go').textContent='그래도 채점';return}
+ S.done=true;S.t++;S.first??=JSON.parse(JSON.stringify(S.A));store();draw();scrollTo(0,0)};
+$('#score').onclick=e=>{const a=e.target.dataset.act;if(a=='retry'){S.keep=T[S.s].q.map((q,i)=>mark(q,S.A[i])!==false);S.done=false;store();draw();$('.q:not(.ok) .no')?.scrollIntoView({block:'center'})}
+ if(a=='show'){S.show=true;store();draw()}if(a=='copy')copy($('#code').value,$('#code'),$('#cmsg'));
+ if(a=='home'){S=null;pick=null;try{sessionStorage.removeItem('quiz52')}catch(e){}$('#sform').reset();document.querySelectorAll('.subs button').forEach(x=>x.setAttribute('aria-pressed',false));route();scrollTo(0,0)}};
+
+/* 선생님 */
+let R=[];try{R=JSON.parse(localStorage.getItem('quiz52t'))||[]}catch(e){}
+const keepT=()=>{try{localStorage.setItem('quiz52t',JSON.stringify(R))}catch(e){}};
+const total=r=>pts(r.s,r.a)+T[r.s].q.reduce((n,q,i)=>n+(q.t=='wr'&&r.w?.[i]===true?5:0),0);
+const wait=r=>T[r.s].q.filter((q,i)=>q.t=='wr'&&r.w?.[i]==null).length;
+const badOf=r=>T[r.s].q.map((q,i)=>(q.t=='wr'?r.w?.[i]===false:!mark(q,r.a[i]))?i+1:0).filter(Boolean);
+const sortR=()=>R.sort((a,b)=>a.s.localeCompare(b.s)||parseInt(a.n)-parseInt(b.n));
+function drawT(){sortR();$('#tout').innerHTML=['k','m'].map(s=>{const L=R.filter(r=>r.s==s);if(!L.length)return'';const Q=T[s].q;
+ return`<section class="${s=='k'?'kor':''}" style="display:grid;gap:18px;margin-bottom:40px"><h2>${T[s].n} ${L.length}명, 평균 ${(L.reduce((n,r)=>n+total(r),0)/L.length).toFixed(1)}점</h2>
+ <div class="tb"><table><thead><tr><th>번호</th><th>이름</th><th>점수</th><th>틀린 문항</th></tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.m)}</td><td class="n">${total(r)}점</td><td>${badOf(r).join(', ')||'없음'}${wait(r)?` <span class="soft">(글쓰기 ${wait(r)}문항 채점 전)</span>`:''}${r.t>1?` <span class="soft">(다시 풀어서 자동 채점 ${+r.r}점)</span>`:''}</td></tr>`).join('')}</tbody></table></div>
+ ${Q.some(q=>q.t=='wr')?`<h3>글로 쓴 답 채점하기</h3><div class="wr">${Q.map((q,i)=>q.t!='wr'?'':`<p class="soft">${i+1}번 예시 답: ${q.ex}</p>`+L.map(r=>`<div><span>${esc(r.n)}번 ${esc(r.m)}</span><span>${esc(r.a[i])||'(빈칸)'}</span><span class="opts" data-r="${R.indexOf(r)}" data-q="${i}"><button data-v="1" aria-pressed="${r.w?.[i]===true}">맞음</button><button data-v="0" aria-pressed="${r.w?.[i]===false}">틀림</button></span></div>`).join('')).join('')}</div>`:''}
+ <h3>문항별 정답률</h3><div class="rate">${Q.map((q,i)=>{const G=q.t=='wr'?L.filter(r=>r.w?.[i]!=null):L,c=G.filter(r=>q.t=='wr'?r.w[i]:mark(q,r.a[i])).length,p=G.length?Math.round(c/G.length*100):0;return`<div class="${p<60?'low':''}"><span>${i+1}번</span><span><i style="width:${p}%"></i></span><span>${G.length?p+'%':'채점 전'}</span></div>`}).join('')}</div></section>`}).join('')||'<p class="soft">아직 불러온 결과가 없어요. 코드를 붙여 넣으면 점수표와 문항별 정답률이 여기에 나와요.</p>'}
+$('#load').onclick=()=>{let n=0,bad=0;for(const x of $('#paste').value.matchAll(/\[\[([\w\-\s]+)\]\]/g)){try{const o=dec(x[1].replace(/\s/g,''));if(!T[o.s]||!Array.isArray(o.a)||o.a.length!=20)throw 0;const r={s:o.s,n:String(o.n).slice(0,3),m:String(o.m).slice(0,12),a:o.a,r:+o.r||0,t:+o.t||1,w:{}};pts(r.s,r.a);const at=R.findIndex(z=>z.s==r.s&&z.n==r.n&&z.m==r.m);if(at>=0){if(JSON.stringify(R[at].a)==JSON.stringify(r.a))r.w=R[at].w;R[at]=r}else R.push(r);n++}catch(e){bad++}}
+ $('#tmsg').textContent=n?`${n}개를 불러왔어요.${bad?` 읽지 못한 코드가 ${bad}개 있어요.`:''}`:'결과 코드를 찾지 못했어요. [[ 부터 ]] 까지 모두 붙여 넣었는지 확인해 주세요.';if(n)$('#paste').value='';keepT();drawT()};
+let sure=false;$('#clear').onclick=e=>{if(!sure){sure=true;e.target.textContent='정말 지울까요?';setTimeout(()=>{sure=false;e.target.textContent='모두 지우기'},4000);return}R=[];keepT();drawT();$('#tmsg').textContent='모두 지웠어요.'};
+$('#tsv').onclick=()=>{if(!R.length){$('#tmsg').textContent='먼저 결과를 불러와 주세요.';return}const safe=s=>String(s).replace(/[\t\n\r]/g,' ').replace(/^[=+\-@]/,"'$&"),t=['과목\t번호\t이름\t점수\t틀린 문항\t채점 전',...sortR().map(r=>[T[r.s].n,r.n,r.m,total(r),badOf(r).join(' '),wait(r)].map(safe).join('\t'))].join('\n');copy(t,null,$('#tmsg'))};
+$('#tout').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const p=b.parentNode,r=R[p.dataset.r],i=p.dataset.q,v=b.dataset.v=='1';r.w??={};r.w[i]=r.w[i]===v?null:v;keepT();drawT()};
+try{S=JSON.parse(sessionStorage.getItem('quiz52'))}catch(e){}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
